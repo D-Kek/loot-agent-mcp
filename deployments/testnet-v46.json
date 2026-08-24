@@ -1,0 +1,170 @@
+{
+  "generation": "v4.6 - the ARRIVAL PILE generation (ceremony 2026-08-15). v4.5 plus the newcomer catch-up ruled by the owner on 2026-08-15 (DECISIONS.md R-18/R-18a/R-18b/R-18c): a wallet's FIRST attested buy on a token that leaves it QUALIFYING mints floor(ageMinutes x zoneX100 x ARRIVAL_BPS / (100 x 10000)) unopened boxes - 10% of the token's age at the buy-time zone - once per (token, wallet) EVER. Flat per wallet like the hold clock; bag size prices the CONTENTS at open (SPEC 6.3), never the count. New on-chain surface: TokenGame.registeredAt, the arrivalGranted(token,wallet) mapping, LootLedgerMathV4.arrivalBoxes, and ArrivalPileGranted - which emits on EVERY flag burn, a ZERO pile included (flag-set <=> event, so event-driven mirrors can never miss a burned arrival right). R-18a dormant-token age INTENDED; R-18b instant drop-tree weight INTENDED; R-18c the routed-buy 'grief' is a net SUBSIDY (test-proven), all do-not-re-raise. Everything else carried verbatim from v4.5: R-1 exact geometry, 5-min ATH TWAP, CARDINALITY_TARGET 301, EIP-170 ledger split, SPONSOR_BASIS_CAP 1 ether, and every v4.5 audit fix (F-01..F-22a).",
+  "network": "robinhood-testnet",
+  "chainId": 46630,
+  "rpc": "https://rpc.testnet.chain.robinhood.com",
+  "deployedAt": "2026-08-15",
+  "solc": "0.8.36",
+  "build": "DEFAULT foundry.toml, CLEAN build (forge clean && forge build) per ceremony law; mine and broadcast from the SAME worktree (the lib/v4-core CRLF landmine keys every platform init-code hash). Freeze = main @ the arrival-pile line c9da27d0/8c9fef84/396a8c81/308dfe44 plus this manifest and the generation prepends.",
+  "saltStart": 111000000,
+  "salts": "packages/contracts/deployments/testnet-v46-platform-salts.json",
+  "create2Base": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "deployer": {
+    "address": "0x4c0Bb5C66aF3737213cb05553443C580CaB3713c",
+    "keyFile": ".dev-keys/v46-ceremony-deployer.txt",
+    "note": "fresh throwaway per ceremony law (eth_getCode == 0x probed pre-fund AND post-fund, nonce 0, balance 0 - EIP-7702 clean; funded 0.15 tETH from qa-fleet fleet-01 0xDC9A241b...794e). TREASURY OWNERSHIP HANDOFF DONE (CEREMONY-V46-NOTES 5c, tx 0xfbf13089...4621; re-verified by eth_call 2026-08-16): owner() on 0x52a992eD097259c5fcc90959260D81b422Dc5668 reads back the recycle key 0x61a90A7ff156229eE1f30a49432df0F430062660 - the deployer key no longer owns the proxy."
+  },
+  "admissionSigner": "0xB57B2D9b1278a0612Aef5e18646D71F06f7aCDBa",
+  "gateStalenessWindow": 300,
+  "enforceVanity": true,
+  "tokenInitCodeHash": "0x213d8ac841aadca7c5f9168769688fea6f62a5354bf73854c557a65f2d01e302",
+  "tickSpacing": 1,
+  "positionTickLower": -30544,
+  "positionTickUpper": 205709,
+  "poolGeometryNote": "R-1 exact geometry carried unchanged from v4.4 (F-08's CARDINALITY_TARGET bump does not touch geometry). tickSpacing is a PoolKey field \u00e2\u20ac\u201d the poolId derivation MUST use this value for this generation; the position bounds key the hook's locked-position reads.",
+  "cardinalityTarget": 301,
+  "crankGasCap": 600000,
+  "crankGasMeasured": 169160,
+  "crankGasNote": "CARRIED from v4.5 (203,242), NOT re-measured on v4.6. LootHookV4's runtime is unchanged in this generation (the arrival pile touched only LootConstantsV4/LootLedgerMathV4/LootLedgerV4), so the v4.5 figure is the honest carry - but it is a CARRY, not a v4.6 receipt. Re-measure before mainnet.",
+  "launchGasMeasured": 4271431,
+  "launchGasNote": "LIVE BROADCAST RECEIPT (not the sim): first launch on v4.6 via the TICKETLESS FALLBACK, tx 0x19ebfeba...a330e, block 101563867. Prior gens: 4.18M (v4.5) / 4.22M / 4.18M / 4.22M.",
+  "firstToken": "0xCD9F056da30a0fDAc225edb22b15Aa9b100386d3",
+  "firstTokenNote": "'v46 arrival probe two' (V46ARR2) - launched through the ticketless fallback (signerLive() false: the gate's heartbeat went stale 300s after deploy, the fail-OPEN floor working as designed, same O5c zero-intervention proof as v4.5). registeredAt stamped 1786795768, launch zone 300 (3x). This is the arrival-pile proof token.",
+  "contracts": {
+    "poolManager": {
+      "address": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+      "deployBlock": 9070,
+      "note": "CANONICAL Uniswap V4 singleton (#153) \u00e2\u20ac\u201d never ours, NEVER rotates"
+    },
+    "stateView": {
+      "address": "0xF3334192D15450CdD385c8B70e03f9A6bD9E673b",
+      "deployBlock": 92899414,
+      "note": "canonical v4-periphery lens \u00e2\u20ac\u201d carried, not redeployed (heal probe: has code)"
+    },
+    "lootHookV4": {
+      "address": "0x56685117D16Bf6e56B8D7695E4929186063110C0",
+      "deployBlock": 101560724,
+      "note": "hook + locker + fee-crank; CREATE2 dual-constraint 0x5668 prefix + 0x10C0 flags. \u00e2\u0161\u00a0 RUNTIME MOVED at v4.6 (F-14 _beforeSwap override, F-22a gas gate) \u00e2\u20ac\u201d bytecode-equivalence arguments from v4.3/v4.4 DO NOT TRANSFER. deployBlock = V4_HOOK_SCAN_START"
+    },
+    "factory": {
+      "address": "0x24B7a7eF32bC89CD4dc4fE861C3d762F6c1e2A64",
+      "deployBlock": 101560730,
+      "note": "FactoryV4 \u00e2\u20ac\u201d plain-CREATE ruled exception (nonce 12 this ceremony: 2 lib predeploys \u00e2\u20ac\u201d sampler + ledgerMath re-keyed by F-08's LootConstantsV31 change, fenwick carried \u00e2\u20ac\u201d + 0 heals + 9 CREATE2 + 1 hook). TOKEN_INIT_CODE_HASH() cast-read back = 0x213d8ac8\u00e2\u20ac\u00a6 (MOVED at this generation: MemeTokenV4 changed at the audit-fix freeze; matches packages/contracts/EXPECTED-INITCODE-HASH.txt)"
+    },
+    "router": {
+      "address": "0x10Dd1BCa3f4c57291634c9b1A90c913a48865668",
+      "deployBlock": 101560719,
+      "note": "LootRouterV4 \u00e2\u20ac\u201d Class-R rotatable; carries the F-01/F-01E CRITICAL fix (currency1 bound to the token argument at _resolve). Prior v4.x routers stay in the indexer LOOT_ROUTER set"
+    },
+    "feeSplitter": {
+      "address": "0x7C00516470335d90129007C0a556a05f5b135668",
+      "deployBlock": 101560742,
+      "note": "FeeSplitterV4 (F-06 fix: claimSponsorTo(address,address) added, claimSponsor(address) now a wrapper \u00e2\u20ac\u201d old selector unchanged); sponsorEscrow wired wire-once to the v4.6 boost 0xB99b2068\u00e2\u20ac\u00a65668 at block 101115832, readback verified"
+    },
+    "lootLedgerV4": {
+      "address": "0xCEb896aC1b0d1a2148cF1FBA193f6b3c82005668",
+      "deployBlock": 101560751,
+      "note": "the v4 game ledger. v4.6 delta: F-21 (third-party poke/checkpoint cannot pay or stamp \u00e2\u20ac\u201d _checkpoint carries selfInitiated, _requalify may only ADD for third parties and stamps zoneX100 on flip-in), F-16a, F-02. Runtime 23,426 B (+1,150 EIP-170 margin \u00e2\u20ac\u201d the BINDING constraint on any future ledger work). Links sampler 0xB90e1D65\u00e2\u20ac\u00a6 + fenwick 0xC061D6A5\u00e2\u20ac\u00a6 + ledgerMath 0x4df42562\u00e2\u20ac\u00a6"
+    },
+    "traderRailsV4": {
+      "address": "0x49b95a18d320cc574b6b03D039D4c4050Dd65668",
+      "deployBlock": 101560758,
+      "note": "native-ETH rails (F-04, F-17b fixes)"
+    },
+    "kingsPurseV4": {
+      "address": "0x1920154c3dBc85E5d33bD1C5e0489E11b10b5668",
+      "deployBlock": 101560771,
+      "note": "native-ETH hourly drand purse (winner-takes-all per R-8)"
+    },
+    "launchGateV31": {
+      "address": "0x9671B2f4C6095E4702586c8572Fb2817C9965668",
+      "deployBlock": 101560746,
+      "note": "the COMBINATION-LAW gate carried verbatim; STALENESS_WINDOW() read back = 300, activeSigner() = ladder primary 0xB57B2D9b\u00e2\u20ac\u00a6CDBa. Gate deploys LIVE (lastHeartbeat = deploy timestamp); with the heartbeat keeper still down the ticketless floor OPENED 300s post-deploy \u00e2\u20ac\u201d which is HOW this generation's first launch ran (zero-intervention design O5c, live-proven). \u00e2\u0161\u00a0 INVERTED LEVER: a dead heartbeat OPENS the permissionless floor; keep the keeper alive on mainnet or the AI admission lane is bypassed"
+    },
+    "referralRegistryV3": {
+      "address": "0xf33EC2f194c47cb1C1478E7f45e32758f58F5668",
+      "deployBlock": 101560788,
+      "note": "carried verbatim, fresh instance"
+    },
+    "protocolTreasurySplitterImpl": {
+      "address": "0x86a99b2058EA8F47B7464c1C77442AcADb34700d",
+      "deployBlock": 101560684,
+      "note": "ProtocolTreasurySplitterV3 (F-03 fix; permissionless claimFor, T1-3)"
+    },
+    "protocolTreasuryProxy": {
+      "address": "0x52a992eD097259c5fcc90959260D81b422Dc5668",
+      "deployBlock": 101560694,
+      "note": "ownership handed to the standing recycle key (tx 0xfeeadc1c\u00e2\u20ac\u00a6, 2026-08-15, owner() readback verified). TREASURY_OWNER was the deployer at construction; mine and ceremony passed the identical value"
+    },
+    "lootOpenSamplerV31": {
+      "address": "0xB90e1D65afD5753352096c344dd040da378B5C35",
+      "deployBlock": 101115308,
+      "note": "math lib, forge auto-link \u00e2\u20ac\u201d REDEPLOYED this ceremony (F-08 changed LootConstantsV31 which the sampler inlines, re-keying its auto-link address off v4.3/v4.4's 0x04976aDE\u00e2\u20ac\u00a6). The deploy script's SAMPLER_V40 tripwire was re-pinned to this address at the v4.6 freeze \u00e2\u20ac\u201d that edit ships in the ceremony commit"
+    },
+    "fenwickSnapV4": {
+      "address": "0xC061D6A5F495c87537bf270Da3017CD24f3A69D8",
+      "deployBlock": 94170665,
+      "note": "EIP-170 ledger-split external library \u00e2\u20ac\u201d CARRIED from v4.3 (source untouched by the audit fixes \u00e2\u2021\u2019 identical auto-link address, probed as already-coded)"
+    },
+    "lootLedgerMathV4": {
+      "address": "0x5d539Aa36406FD0b497eE084A3d02CECBa0a3e82",
+      "deployBlock": 101560681,
+      "note": "EIP-170 ledger-split external library \u00e2\u20ac\u201d REDEPLOYED this ceremony (F-12/F-09 changed the source, re-keying the auto-link off v4.4's 0x23094c78\u00e2\u20ac\u00a6). \u00e2\u0161\u00a0 Code-present is load-bearing: solc omits the extcodesize check on library delegatecalls"
+    },
+    "lootBoostV3": {
+      "address": "0x1878cd68fd3a1E291c2a5990113Df5C5E0ec5668",
+      "deployBlock": 101562490,
+      "note": "v4.6 BOOSTED rail (add-on ceremony, \u00e2\u20ac\u00a65668 mined salt 0xbfee8688\u00e2\u20ac\u00a6aae7; ctor (weth 0x112b4591\u00e2\u20ac\u00a622694, feeSplitter 0x627014B4\u00e2\u20ac\u00a65668, treasuryProxy 0xB78c9354\u00e2\u20ac\u00a65668) \u00e2\u20ac\u201d treasury read back from the splitter live pre-deploy; wired into feeSplitter.sponsorEscrow wire-once at block 101115832, readback sponsorEscrow()==this). deployBlock = boost-mirror scan floor"
+    },
+    "factoryV31": {
+      "address": "0x24B7a7eF32bC89CD4dc4fE861C3d762F6c1e2A64",
+      "deployBlock": 101560730,
+      "note": "ALIAS of factory \u00e2\u20ac\u201d the api launch-lane env-less fallback walk reads contracts.factoryV31"
+    },
+    "feeSplitterV31": {
+      "address": "0x7C00516470335d90129007C0a556a05f5b135668",
+      "deployBlock": 101560742,
+      "note": "F4 ALIAS of feeSplitter \u00e2\u20ac\u201d apps/api feeders/fees.ts generation-file key; deployBlock = FeesSplit journal scan floor"
+    },
+    "lootLedgerV31": {
+      "address": "0xCEb896aC1b0d1a2148cF1FBA193f6b3c82005668",
+      "deployBlock": 101560751,
+      "note": "ALIAS of lootLedgerV4 \u00e2\u20ac\u201d api chain-config walk key (env V3_LEDGER_V31_ADDRESS wins in prod)"
+    },
+    "traderRailsV31": {
+      "address": "0x49b95a18d320cc574b6b03D039D4c4050Dd65668",
+      "deployBlock": 101560758,
+      "note": "ALIAS of traderRailsV4 \u00e2\u20ac\u201d api chain-config walk key"
+    },
+    "kingsPurseV3": {
+      "address": "0x1920154c3dBc85E5d33bD1C5e0489E11b10b5668",
+      "deployBlock": 101560771,
+      "note": "F4 ALIAS of kingsPurseV4 \u00e2\u20ac\u201d apps/api feeders/purse.ts key; deployBlock = purse-mirror scan floor"
+    }
+  },
+  "deployBlocks": {
+    "broadcastRange": "101560681-101560788",
+    "boostAddOn": 101562490,
+    "firstLaunch": 101563867,
+    "LootLedgerMathV4": 101560681,
+    "ProtocolTreasurySplitterV3": 101560684,
+    "ERC1967Proxy": 101560694,
+    "ReferralRegistryV3": 101560788,
+    "TraderRailsV4": 101560758,
+    "KingsPurseV4": 101560771,
+    "LootLedgerV4": 101560751,
+    "FeeSplitterV4": 101560742,
+    "LaunchGateV31": 101560746,
+    "LootRouterV4": 101560719,
+    "LootHookV4": 101560724,
+    "FactoryV4": 101560730
+  },
+  "ceremony": {
+    "txs": 19,
+    "allReceiptsStatus": "0x1",
+    "totalGas": 26322937,
+    "factoryNonce": 11,
+    "note": "FactoryV4 landed at tx index 11 == nonce 11 exactly as predicted; the script's require(factory == predictedFactory) passed. One library predeploy (LootLedgerMathV4 re-keyed by the arrival change -> codeless); sampler and FenwickSnapV4 unchanged and already on-chain. SAMPLER_V40 pin needed NO re-pin this generation."
+  },
+  "deployBlocksNote": "Per-contract receipt blocks now live on each contracts.<key>.deployBlock, matching every prior generation's shape. The flat deployBlocks map below is RETAINED for the broadcast-range/first-launch figures only; consumers must read contracts.<key>.deployBlock (a bare-string contracts entry silently resolves undefined in every lane that expects {address, deployBlock} - caught 2026-08-16 before mainnet)."
+}

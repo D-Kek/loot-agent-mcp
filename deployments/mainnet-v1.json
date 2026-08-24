@@ -1,0 +1,156 @@
+{
+  "generation": "v1.0 - MAINNET, the ONE immutable keyless generation (ceremony 2026-08-16)",
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "rpcNote": "PUBLIC endpoint on purpose - this file is committed. Services use their own keyed RPC_PRIMARY/V3_RPC env. Public RPC is NOT archive (state pruned ~408h).",
+  "deployedAt": "2026-08-16",
+  "freezeSha": "1b224118",
+  "solc": "0.8.36",
+  "saltStart": 100000000,
+  "create2Base": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+  "deployer": "0x674B5131957EE3d0fA1bdd4cA5Cc6aa45563C03C",
+  "treasuryOwner": "0xD6796c920A5490B5FEe3d1d4B582B87616A0b43D",
+  "gateStalenessWindow": 300,
+  "signerLadder": [
+    "0x0E97781DeD35F6bE7CDeCA5EB7232D7928699CCe",
+    "0xE8CF172D90cC2c44a47Bb2FA5Ebabe6D79FF470c",
+    "0xf6C6d232E4c67192Fc9efAAaf062B9d96F948830",
+    "0xb040eF299f1C7c0A6041F853bAd2eDaeE22c1Aa2",
+    "0x3F227c240c8896CdFE909cd313A33672F27c0926"
+  ],
+  "enforceVanity": true,
+  "weth": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+  "tokenInitCodeHash": "0x213d8ac841aadca7c5f9168769688fea6f62a5354bf73854c557a65f2d01e302",
+  "factoryNonce": 15,
+  "tickSpacing": 1,
+  "positionTickLower": -30544,
+  "positionTickUpper": 205709,
+  "poolGeometryNote": "R-1 exact frame, carried unchanged from the v4.3+ line; tickSpacing/fee CHAIN-VERIFIED against this ceremony own first-launch Initialize on 4663 (block 38204184, fee 10000, poolId 0xe42cc7e46fec5ff28386cfca173b303b6b43757812e9a26a869ca14d25d54a17).",
+  "poolFee": 10000,
+  "cardinalityTarget": 301,
+  "crankGasCap": 600000,
+  "crankGasMeasured": 169160,
+  "crankGasNote": "169,160 is the CARRIED v4.5 warm certified max, kept as the operative conservative ceiling. RE-MEASURED on mainnet state 2026-08-17 per the v4.3 receipt-delta protocol, on a forge fork of live 4663 (probe token driven through real graduation + ring 301, then 6 clean rounds of crank-minus-mean(two controls), event-corroborated): measured warm max 82,741 (range 75,771-82,741), pure-EVM gas = the exact lane the {gas: CRANK_GAS_CAP} sub-call budgets, so cap headroom is >=7.2x on real mainnet state. Harness: packages/contracts/test/v4/CrankGasMainnetFork.t.sol via qa-scripts/crank-measure-mainnet-fork.mjs. Residual: live-receipt corroboration awaits the first real mainnet graduation.",
+  "firstToken": "0xaE4e242fAB4bcd3232D7eE2Cb92557789C021007",
+  "firstTokenNote": "the ceremony probe launch (R-16) - first ...1007 token on mainnet; launched, bought and sold in-ceremony.",
+  "contracts": {
+    "poolManager": {
+      "address": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+      "deployBlock": 9070,
+      "note": "CANONICAL Uniswap V4 singleton - never ours, NEVER rotates (chain-verified on 4663)"
+    },
+    "stateView": {
+      "address": "0xF3334192D15450CdD385c8B70e03f9A6bD9E673b",
+      "deployBlock": 9075,
+      "note": "canonical v4-periphery lens - carried, not deployed by us (chain-verified on 4663)"
+    },
+    "lootHookV4": {
+      "address": "0x5668A66170E8fEC7cBDaF0b5d1A88Ac6b45310c0",
+      "deployBlock": 38204059,
+      "note": "the Uniswap V4 hook - fee crank, graduation latch, attestations. Generation membership IS this address."
+    },
+    "factory": {
+      "address": "0x55f039faDeCeE87576498C6795EDC23e666c6A0a",
+      "deployBlock": 38204086,
+      "note": "FactoryV4 - plain CREATE at deployer nonce 15"
+    },
+    "router": {
+      "address": "0xfc0EC23F7d0AfBf87D210d72daE8EF720A2c5668",
+      "deployBlock": 38204034,
+      "note": "LootRouterV4 - the trade router"
+    },
+    "feeSplitter": {
+      "address": "0x4DeBCB1faefF5eA1A3B76d11Ed4A2Fc7509f5668",
+      "deployBlock": 38204020,
+      "note": "FeeSplitterV4"
+    },
+    "lootLedgerV4": {
+      "address": "0x4653BDCF06B889BCE2f905710cd584e7dD155668",
+      "deployBlock": 38204015,
+      "note": "the game ledger - boxes, keys, zones, arrival pile, drops"
+    },
+    "traderRailsV4": {
+      "address": "0xC76CbDEaCE49C53E5797b4ca8D7f04ebD7eA5668",
+      "deployBlock": 38204000,
+      "note": "daily prize rails (F-27 claimPrizeTo)"
+    },
+    "kingsPurseV4": {
+      "address": "0x36212FA3445F45Cd620E141b1fF94425Fb6D5668",
+      "deployBlock": 38204006,
+      "note": "hourly drand purse (F-27 claimPurseTo)"
+    },
+    "launchGateV31": {
+      "address": "0x925E82FBCAC4FCbE207Af8cfC5859c9F3bfA5668",
+      "deployBlock": 38204027,
+      "note": "admission gate - 5-signer ladder, staleness 300, FAILS OPEN by design"
+    },
+    "referralRegistryV3": {
+      "address": "0x42f6c5124e3d74Bf1EB1EDeF7B739e92119c5668",
+      "deployBlock": 38203993,
+      "note": "referral registry"
+    },
+    "protocolTreasurySplitterImpl": {
+      "address": "0x2Db6FaCa74E6A0Ea5DC2601e0163c70eE91f5668",
+      "deployBlock": 38203982,
+      "note": "ProtocolTreasurySplitterV4 implementation (K-7 constructor-locked)"
+    },
+    "protocolTreasuryProxy": {
+      "address": "0xe97D57F3f5469fEe6E7AC19751F552AD76575668",
+      "deployBlock": 38203988,
+      "note": "ERC1967 proxy - owned by TREASURY_OWNER from birth, never the deployer"
+    },
+    "lootOpenSamplerV31": {
+      "address": "0xB90e1D65afD5753352096c344dd040da378B5C35",
+      "deployBlock": 38203966,
+      "note": "ceremony-linked library (auto-link)"
+    },
+    "fenwickSnapV4": {
+      "address": "0xC061D6A5F495c87537bf270Da3017CD24f3A69D8",
+      "deployBlock": 38203943,
+      "note": "ceremony-linked library (frozen draw snapshots, T1-2)"
+    },
+    "lootLedgerMathV4": {
+      "address": "0x5d539Aa36406FD0b497eE084A3d02CECBa0a3e82",
+      "deployBlock": 38203971,
+      "note": "ceremony-linked library (zone/TWAP/valuation + arrival)"
+    },
+    "lootBoostV3": {
+      "address": "0xea0c888d6Dac5E859031c0974993ED701a0D5668",
+      "deployBlock": 38204040,
+      "note": "sponsor boost lane"
+    },
+    "factoryV31": {
+      "address": "0x55f039faDeCeE87576498C6795EDC23e666c6A0a",
+      "deployBlock": 38204086,
+      "note": "F4 ALIAS -> the v4 factory (v3-era readers)"
+    },
+    "feeSplitterV31": {
+      "address": "0x4DeBCB1faefF5eA1A3B76d11Ed4A2Fc7509f5668",
+      "deployBlock": 38204020,
+      "note": "F4 ALIAS -> the v4 splitter"
+    },
+    "lootLedgerV31": {
+      "address": "0x4653BDCF06B889BCE2f905710cd584e7dD155668",
+      "deployBlock": 38204015,
+      "note": "F4 ALIAS -> the v4 ledger"
+    },
+    "traderRailsV31": {
+      "address": "0xC76CbDEaCE49C53E5797b4ca8D7f04ebD7eA5668",
+      "deployBlock": 38204000,
+      "note": "F4 ALIAS -> the v4 rails"
+    },
+    "kingsPurseV3": {
+      "address": "0x36212FA3445F45Cd620E141b1fF94425Fb6D5668",
+      "deployBlock": 38204006,
+      "note": "F4 ALIAS -> the v4 purse"
+    }
+  },
+  "broadcast": {
+    "txCount": 29,
+    "firstBlock": 38203943,
+    "lastBlock": 38204203,
+    "receipts": "deployments/mainnet-v1-broadcast-receipts.json"
+  },
+  "deployBlocksNote": "EVERY deployBlock is CHAIN-VERIFIED by binary-searching eth_getCode for the first block carrying code (archive RPC), NOT read from the broadcast JSON: the first cut of this file took 8 of them from a later wire-call receipt and every scan floor would have started ABOVE the real deploy and missed the gap."
+}

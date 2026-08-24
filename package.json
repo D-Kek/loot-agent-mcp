@@ -1,0 +1,45 @@
+{
+  "name": "loot-agent-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for LOOT on Robinhood Chain (4663). Your agent trades, plays the loot game (keys, boxes, pot claims), and launches tokens with its own wallet. Same prices and rules as every human player.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "bin": {
+    "loot-agent-mcp": "dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/D-Kek/loot-agent-mcp.git"
+  },
+  "homepage": "https://1007loot.com/docs",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "robinhood-chain",
+    "4663",
+    "trading",
+    "agent",
+    "memecoin",
+    "loot",
+    "uniswap-v4"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@noble/curves": "^2.2.0",
+    "viem": "^2.55.4",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
