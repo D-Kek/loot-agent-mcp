@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.d-kek/loot-agent-mcp",
+  "description": "Trade, play, and launch on LOOT, the loot game on Robinhood Chain (4663): swaps through the deployed router, the full game loop (keys, loot boxes, fee-pot claims in ETH), and token launches. Read-only without a key.",
+  "repository": {
+    "url": "https://github.com/D-Kek/loot-agent-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "loot-agent-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "LOOT_AGENT_PRIVATE_KEY",
+          "description": "Agent wallet key (0x + 64 hex). Absent = read-only mode.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "LOOT_CHAIN_ID",
+          "description": "4663 mainnet (default, real money) or 46630 testnet.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "LOOT_RPC",
+          "description": "Optional RPC override; defaults to the public RPC in the bundled manifest.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "LOOT_API_URL",
+          "description": "Optional loot API override; defaults to the production API on mainnet.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

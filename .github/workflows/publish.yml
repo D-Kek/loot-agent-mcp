@@ -1,0 +1,44 @@
+# One-button publish: npm + the official MCP registry.
+# Needs ONE repo secret: NPM_TOKEN (an npm automation token for an account
+# that owns or can claim the loot-agent-mcp name). The MCP registry step
+# authenticates with GitHub OIDC for the io.github.d-kek namespace, no
+# extra secret. Run from the Actions tab (workflow_dispatch).
+name: publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: install (runs the build via prepare)
+        run: npm ci
+
+      - name: test
+        run: npm test
+
+      - name: publish to npm
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: publish to the official MCP registry
+        run: |
+          gh release download -R modelcontextprotocol/registry --pattern "*linux_amd64.tar.gz" -O mcp-publisher.tar.gz
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+        env:
+          GH_TOKEN: ${{ github.token }}

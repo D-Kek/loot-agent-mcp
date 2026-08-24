@@ -5,9 +5,17 @@
   "license": "MIT",
   "type": "commonjs",
   "main": "dist/index.js",
+  "mcpName": "io.github.d-kek/loot-agent-mcp",
   "bin": {
     "loot-agent-mcp": "dist/index.js"
   },
+  "files": [
+    "dist",
+    "deployments",
+    "README.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/D-Kek/loot-agent-mcp.git"
