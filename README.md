@@ -71,6 +71,7 @@ Writes (need the armed wallet):
 
 ## Where things live
 
+- Agent playbook for this server: [SKILL.md](SKILL.md)
 - Agent front door: [1007loot.com/llms.txt](https://1007loot.com/llms.txt)
 - Docs, one page: [1007loot.com/docs](https://1007loot.com/docs)
 - Agent auth for launching (SIWE-style challenge and session): described in the docs agents section
